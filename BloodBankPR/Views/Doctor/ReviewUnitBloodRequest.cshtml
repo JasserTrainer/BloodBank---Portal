@@ -1,0 +1,138 @@
+﻿@model BloodBankPR.Models.BloodUnitRequestDetails;
+@{
+    Layout = "_LayoutDoctor";
+    var pos = ViewBag.enableEditing;
+    var lst = ViewBag.list as List<BloodBankPR.Models.BloodBankLoactions>;
+}
+<div class="pcoded-content">
+    <div class="page-header">
+        <div class="page-block">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10">Donation Request Details</h5>
+
+                    </div>
+                </div>
+                @*<div class="col-md-4">
+                <ul class="breadcrumb-title">
+                <li class="breadcrumb-item">
+                <a href="index.html"> <i class="fa fa-home"></i> </a>
+                </li>
+                <li class="breadcrumb-item">
+                <a asp-action="DonationRequest">Donation Request</a>
+                </li>
+                <li class="breadcrumb-item">
+
+                </li>
+                </ul>
+                </div>*@
+            </div>
+        </div>
+    </div>
+    <div class="pcoded-inner-content">
+        <!-- Main-body start -->
+        <div class="main-body">
+            <div class="page-wrapper">
+                <!-- Page-body start -->
+                <div class="page-body">
+                    <a asp-action="Index" class="btn waves-effect waves-light btn-primary btn-outline-primary" style="margin:8px;"><i class="icofont icofont-back"></i>Back </a>
+                    <br />
+                    <div class="card">
+                        <h5 style="margin:5px;">Donation Request Details </h5>
+                        <div class="card-block">
+                            <form class="form-material" method="post" asp-action="AcceptUnitBloodRequest">
+                                <input name="id" value="@Model.BloodUnitRequest.BloodUnitsRequestsId" hidden readonly/>
+                                <div class="form-group col-3" style="display:inline-block;">
+                                    <label class="col-sm-12 col-form-label">Requester Name</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" readonly value="@Model.User.Name" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group col-3" style="display:inline-block;">
+                                    <label class="col-sm-12 col-form-label">Requester Phone</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" readonly value="@Model.User.Phone" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group col-3" style="display:inline-block;">
+                                    <label class="col-sm-12 col-form-label">Email</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" readonly value="@Model.User.Email" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group col-3" style="display:inline-block;">
+                                    <label class="col-sm-12 col-form-label">Required Blood Type</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" readonly value="@Model.BloodType.Name" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group col-3" style="display:inline-block;">
+                                    <label class="col-sm-12 col-form-label">Required Unit</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" readonly value="@Model.BloodUnitRequest.Qtn" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group col-3" style="display:inline-block;">
+                                    <label class="col-sm-12 col-form-label">Date</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" readonly value="@Model.BloodUnitRequest.DonationRequiredAt" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group col-12">
+                                    <label class="col-sm-12 col-form-label">Address</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" readonly value="@Model.User.Address" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group col-12">
+                                    <label class="col-sm-12 col-form-label">Description</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" readonly value="@Model.BloodUnitRequest.IsApproved.ToString()" class="form-control">
+                                    </div>
+                                </div>
+
+                                @if (pos == "editable")
+                                {
+                                    <div class="form-group form-default form-static-label col-12">
+                                        <select name="nearestBloodBankId" class="form-control" required>
+                                            <option value="null" disabled selected>Select Nearest Blood Bank</option>
+                                            @foreach (var item in lst)
+                                            {
+                                                <option value="@item.BloodBankLoactionsId">@item.Name - @item.Address</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-12">
+                                        <label class="col-sm-12 col-form-label">Notes</label>
+                                        <div class="col-sm-12">
+                                            <input type="text" name="notes" class="form-control" required>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-round waves-effect waves-light" style="text-align:center;margin-left:280px;">
+                                        Save
+                                    </button>
+
+                                    <a asp-action="Index" class="btn btn-danger btn-round waves-effect waves-light" style="text-align:center;margin-left:80px;">
+                                        Cancel
+                                    </a>
+                                }
+
+                               
+
+                            </form>
+                        </div>
+                    </div>
+                    <br />
+                    <!-- Basic table card start -->
+                 
+                </div>
+                <!-- Page-body end -->
+            </div>
+        </div>
+        <!-- Main-body end -->
+
+        <div id="styleSelector">
+        </div>
+    </div>
+</div>
